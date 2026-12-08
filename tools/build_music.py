@@ -59,6 +59,7 @@ def pic_button(n):
                 "target": {"entity_id": "=%s_entity" % c}},
         "child": {"type": "stack", "children": [
             {"type": "image", "src": "=%s_image" % c, "fit": "=%s_fit ?? 'cover'" % c,
+             "position": {"left": 0, "top": 0, "right": 0, "bottom": 0},
              "visible": "=(%s_image ?? '') != ''" % c},
             {"type": "box", "visible": "=(%s_name ?? '') != ''" % c,
              "fill": "rgba(0,0,0,0.45)",
