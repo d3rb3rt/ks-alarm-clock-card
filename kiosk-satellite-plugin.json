@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "alarm-clock-card",
   "name": "Bedside Clock",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
   "description": "Native dashboard cards for a bedside clock: the alarm clock (date, weather, time and the clock's alarms as pills, with menus), music and actions (lights off, a blind). The alarm card needs the Home Assistant side. No code.",

@@ -48,20 +48,22 @@ cover = {
     "type": "box", "flex": 3, "radius": 14, "fill": BTN_BG, "padding": 10,
     "visible": "=entity != null && entity.domain == 'cover'",
     "child": {"type": "row", "fill": True, "gap": 12, "children": [
-        {"type": "column", "width": 72, "gap": 8, "children": [
+        # "width" only works on a box, so the button column sits in one.
+        {"type": "box", "width": 76, "child": {"type": "column", "fill": True, "gap": 8, "children": [
             cover_btn("mdi:arrow-up", "open_cover"),
             cover_btn("mdi:stop", "stop_cover"),
-            cover_btn("mdi:arrow-down", "close_cover")]},
+            cover_btn("mdi:arrow-down", "close_cover")]}},
         {"type": "column", "flex": 1, "align": "center", "gap": 6, "children": [
             {"type": "text", "text": "=config.cover_name ?? entity.name", "size": 15, "color": "skin.muted",
              "max_lines": 1},
             {"type": "row", "gap": 14, "align": "center", "children": [
                 {"type": "icon", "size": 44, "color": "#e8e8e8",
                  "icon": "=%s >= 99 ? 'mdi:window-shutter-open' : 'mdi:window-shutter'" % POS},
-                {"type": "slider", "direction": "up", "value": "=" + POS, "min": 0, "max": 100, "step": 1,
-                 "height": 170, "radius": 12, "color": "#9db4cc", "track": "rgba(255,255,255,0.12)",
-                 "on_change": {"action": "perform-action", "perform_action": "cover.set_cover_position",
-                               "target": {"entity_id": "=entity.id"}, "data": {"position": "=value"}}}]},
+                {"type": "box", "width": 64, "height": 170, "child":
+                    {"type": "slider", "direction": "up", "value": "=" + POS, "min": 0, "max": 100, "step": 1,
+                     "height": 170, "radius": 12, "color": "#9db4cc", "track": "rgba(255,255,255,0.12)",
+                     "on_change": {"action": "perform-action", "perform_action": "cover.set_cover_position",
+                                   "target": {"entity_id": "=entity.id"}, "data": {"position": "=value"}}}}]},
             {"type": "text", "text": "=round(%s) + ' %%'" % POS, "size": 15, "color": "skin.muted"}]}]}}
 
 root = {"type": "row", "tap": {"action": "none"}, "children": [
