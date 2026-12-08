@@ -6,6 +6,7 @@ The plugin has no code: only a manifest and JSON files under `assets/`.
 
 - **Card** `Wecker-Uhr` (`plugin:alarm-clock-card/alarm-clock`)
 - **Card** `Musik` (`plugin:alarm-clock-card/music`)
+- **Card** `Aktionen` (`plugin:alarm-clock-card/actions`)
 - **Dashboard template** `Wecker-Seite`: one view with the card, margins 0
 
 Needs Kiosk Satellite 2026.12.3 or later.
@@ -30,6 +31,15 @@ Two big picture buttons (each starts a script or scene), a line with artist, tit
 | Taste 1/2: Name, Bild (URL), Bild einpassen, Hintergrund | Label, picture, how the picture fits and the color behind it |
 | Stumm: Lautsprecher, Name | Up to 8 speakers the mute button mutes together (or unmutes when all are muted). Without speakers the button is hidden |
 
+## Aktionen
+
+Left a big *lights off* button, red while one of its lights is on; right a blind with up, stop and down, a position slider and the position in %. Works with any lights and `cover`, no Home Assistant setup needed.
+
+| Setting | What it is |
+| --- | --- |
+| Licht aus: Lampen, Name | Up to 16 lights the button turns off. Without lights the button is hidden |
+| Rollo, Rollo: Name | The `cover` and its label (the entity's name by default). Without a cover that part is hidden |
+
 ## Home Assistant side (Wecker-Uhr)
 
 The card reads and changes the alarms through Home Assistant. It needs, per clock `<clock>`:
@@ -43,11 +53,12 @@ These are not packaged yet.
 
 ## Development
 
-The cards are generated: edit `tools/build_card.py` or `tools/build_music.py`, then
+The cards are generated: edit `tools/build_card.py`, `tools/build_music.py` or `tools/build_actions.py` (list helpers in `tools/ks_expr.py`), then
 
 ```sh
 python3 tools/build_card.py   # writes assets/cards/alarm-clock.json
 python3 tools/build_music.py  # writes assets/cards/music.json and its settings in the manifest
+python3 tools/build_actions.py # writes assets/cards/actions.json and its settings in the manifest
 python3 tools/test.py         # checks manifest and assets, and that the card is up to date
 python3 tools/build.py        # dist/alarm-clock-card-<version>.zip
 ```

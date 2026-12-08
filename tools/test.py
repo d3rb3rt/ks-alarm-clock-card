@@ -39,9 +39,9 @@ for t in dash.get('templates', []):
         assert card_type.startswith(f'plugin:{plugin_id}/'), card_type
 
 # The generated files must be up to date.
-before = {p: (root / p).read_text() for p in ('assets/cards/alarm-clock.json', 'assets/cards/music.json', 'kiosk-satellite-plugin.json')}
-for gen in ('build_card.py', 'build_music.py'):
+before = {p: (root / p).read_text() for p in ('assets/cards/alarm-clock.json', 'assets/cards/music.json', 'assets/cards/actions.json', 'kiosk-satellite-plugin.json')}
+for gen in ('build_card.py', 'build_music.py', 'build_actions.py'):
     subprocess.run([sys.executable, str(root / 'tools' / gen)], check=True, cwd='/')
 for p, text in before.items():
-    assert (root / p).read_text() == text, f'{p} is not up to date: run tools/build_card.py and tools/build_music.py'
+    assert (root / p).read_text() == text, f'{p} is not up to date: run tools/build_card.py, build_music.py and build_actions.py'
 print('ok')

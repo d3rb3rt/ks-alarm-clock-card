@@ -8,6 +8,10 @@ Everything that belongs to one setup (player, scripts, pictures, speakers to mut
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ks_expr as X  # noqa: E402
 
 MAX_MUTE = 8   # speakers the mute button can handle (settings list "mute")
 BTN_BG = "rgba(255,255,255,0.09)"
@@ -28,24 +32,9 @@ SONG = "(%s != '' && %s != '' ? %s + ' - ' + %s : %s + %s)" % (ARTIST, TITLE, AR
 INFO = "=" + SONG + " + (%s != '' ? '  |  ' : '') + (entity.attributes.volume_level != null ? round(%s * 100) + ' %%' : '')" % (SONG, VOL)
 
 
-def mute_id(i):
-    return "config.mute[%d].entity" % i
-
-
-def guarded(i, expr):
-    # Only read entry i when the list has it: an expression that fails gives null, and an ID read
-    # from a missing entry must not reach the subscription.
-    return "(len(config.mute ?? []) > %d ? %s : false)" % (i, expr)
-
-
-# Comma separated IDs of the speakers to mute ("a,b,c"); Home Assistant takes that as entity_id.
-MUTE_IDS = "=" + " + ".join(
-    ["(len(config.mute ?? []) > 0 ? %s : '')" % mute_id(0)]
-    + ["(len(config.mute ?? []) > %d ? ',' + %s : '')" % (i, mute_id(i)) for i in range(1, MAX_MUTE)])
 # Mute when at least one available speaker is still loud, else unmute all.
-ANY_LOUD = "(" + " || ".join(
-    guarded(i, "(state(%s) != 'unavailable' && attr(%s, 'is_volume_muted') != true)" % (mute_id(i), mute_id(i)))
-    for i in range(MAX_MUTE)) + ")"
+MUTE_IDS = "=" + X.ids("mute", MAX_MUTE)
+ANY_LOUD = X.any_of("mute", MAX_MUTE, "(state({e}) != 'unavailable' && attr({e}, 'is_volume_muted') != true)")
 
 
 # --- blocks ------------------------------------------------------------------

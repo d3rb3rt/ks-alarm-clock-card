@@ -3,10 +3,10 @@
   "apiVersion": 1,
   "id": "alarm-clock-card",
   "name": "Bedside Clock",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
-  "description": "Native dashboard cards for a bedside clock: the alarm clock (date, weather, time and the clock's alarms as pills, with menus) and a music card. The alarm card needs the Home Assistant side (alarm sensor, helpers, scripts). No code.",
+  "description": "Native dashboard cards for a bedside clock: the alarm clock (date, weather, time and the clock's alarms as pills, with menus), music and actions (lights off, a blind). The alarm card needs the Home Assistant side. No code.",
   "author": "d3rb3rt",
   "license": "MIT",
   "capabilities": [
@@ -173,6 +173,45 @@
             "type": "text",
             "name": "Stumm: Name",
             "default": "Stumm"
+          }
+        ]
+      },
+      {
+        "key": "actions",
+        "name": "Aktionen",
+        "description": "Licht aus für eine Liste von Lampen und ein Rollo mit Auf, Stopp, Ab und Positionsregler.",
+        "icon": "mdi:gesture-tap-button",
+        "group": "controls",
+        "template": "cards/actions.json",
+        "size": {
+          "columns": 12,
+          "rows": 6
+        },
+        "settings": [
+          {
+            "key": "lights",
+            "type": "entities",
+            "name": "Licht aus: Lampen"
+          },
+          {
+            "key": "lights_name",
+            "type": "text",
+            "name": "Licht aus: Name",
+            "default": "Licht aus"
+          },
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Rollo",
+            "domains": [
+              "cover"
+            ]
+          },
+          {
+            "key": "cover_name",
+            "type": "text",
+            "name": "Rollo: Name",
+            "placeholder": "Von der Entität"
           }
         ]
       }
