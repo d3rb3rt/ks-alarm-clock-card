@@ -1,0 +1,50 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the manifest version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('kiosk-satellite-plugin.json'))['version'])")
+          tag="v$version"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          assets=$(gh release view "$tag" --json assets --jq '.assets | length' 2>/dev/null || echo none)
+          if [ "$assets" != "none" ] && [ "$assets" != "0" ]; then
+            echo "Release $tag already has files: nothing to do. Bump the version in the manifest to release again."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test
+        if: steps.ver.outputs.skip != 'true'
+        run: python3 tools/test.py
+      - name: Build
+        if: steps.ver.outputs.skip != 'true'
+        run: python3 tools/build.py --version "${TAG#v}"
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+      - name: Create the release and attach plugin assets
+        if: steps.ver.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          gh release upload "$TAG" \
+            dist/*.zip \
+            dist/*.zip.sha256 \
+            dist/kiosk-satellite-plugin.json --clobber

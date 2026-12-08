@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "alarm-clock-card",
+  "name": "Alarm Clock Card",
+  "version": "1.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "A native dashboard card for a bedside clock: date, weather, the time and the clock's alarms as pills, with menus to skip, change or edit an alarm. Needs the Home Assistant side (alarm sensor, helpers and scripts). No code.",
+  "author": "d3rb3rt",
+  "license": "MIT",
+  "capabilities": [
+    "dashboard.card",
+    "dashboard.template"
+  ],
+  "settings": [],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "alarm-clock",
+        "name": "Wecker-Uhr",
+        "description": "Uhrzeit, Datum, Wetter und die Wecker der Uhr als Pillen.",
+        "icon": "mdi:alarm",
+        "group": "information",
+        "template": "cards/alarm-clock.json",
+        "size": {
+          "columns": 12,
+          "rows": 6
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Wetter",
+            "domains": [
+              "weather"
+            ]
+          },
+          {
+            "key": "alarm",
+            "type": "entity",
+            "name": "Wecker-Sensor",
+            "domains": [
+              "sensor"
+            ]
+          },
+          {
+            "key": "snoozed",
+            "type": "entity",
+            "name": "Schlummern bis",
+            "domains": [
+              "sensor"
+            ]
+          }
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "key": "clock-alarms",
+        "name": "Wecker-Seite",
+        "description": "Eine Seite mit der Wecker-Uhr für kleine Uhren (533 × 320).",
+        "template": "templates/clock-alarms.json"
+      }
+    ]
+  }
+}

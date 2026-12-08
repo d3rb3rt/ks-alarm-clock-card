@@ -1,0 +1,44 @@
+{
+  "icon": "mdi:alarm",
+  "screen": [
+    533,
+    320
+  ],
+  "views": [
+    {
+      "path": "alarms",
+      "title": "Wecker-Uhr",
+      "icon": "mdi:alarm",
+      "max_columns": 1,
+      "sections": [
+        {
+          "cards": [
+            {
+              "type": "plugin:alarm-clock-card/alarm-clock",
+              "entity": "@weather.0",
+              "alarm": "@alarm.0",
+              "grid_options": {
+                "columns": 12,
+                "rows": 6
+              }
+            }
+          ]
+        }
+      ],
+      "margins": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      }
+    }
+  ],
+  "slots": {
+    "weather": {
+      "domain": "weather"
+    },
+    "alarm": {
+      "domain": "sensor"
+    }
+  }
+}
