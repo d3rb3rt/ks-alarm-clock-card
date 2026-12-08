@@ -26,17 +26,22 @@ for kind, limit in (('cards', 64), ('templates', 128)):
         assert isinstance(json.loads(f.read_text()), dict), f'{f} is not a JSON object'
         assert f.stat().st_size <= limit * 1024, f'{f} too large'
 
-card = (root / 'assets/cards/alarm-clock.json').read_text()
-# Entity IDs the card builds must never end in "_" or contain "__": Home Assistant rejects the whole subscription then.
-assert not re.search(r"'[a-z_]+\.[a-z0-9_]*_'\s*\)", card), 'an entity ID can end in "_"'
-assert 'albert' not in card and 'natascha' not in card and 'schlafzimmer' not in card, 'names of one setup in the card'
+cards = {c['key']: (root / 'assets' / c['template']).read_text() for c in dash['cards']}
+for key, text in cards.items():
+    # Entity IDs must never end in "_": Home Assistant rejects the whole subscription of a card then.
+    assert not re.search(r"'[a-z_]+\.[a-z0-9_]*_'\s*\)", text), f'{key}: an entity ID can end in "_"'
+    for name in ('albert', 'natascha', 'schlafzimmer', '192.168.'):
+        assert name not in text, f'{key}: "{name}" belongs to one setup, make it a setting'
 plugin_id = manifest['id']
 for t in dash.get('templates', []):
     text = (root / 'assets' / t['template']).read_text()
     for card_type in re.findall(r'"type":\s*"(plugin:[^"]+)"', text):
         assert card_type.startswith(f'plugin:{plugin_id}/'), card_type
 
-before = card
-subprocess.run([sys.executable, str(root / 'tools/build_card.py')], check=True, cwd='/')
-assert (root / 'assets/cards/alarm-clock.json').read_text() == before, 'assets/cards/alarm-clock.json is not up to date: run tools/build_card.py'
+# The generated files must be up to date.
+before = {p: (root / p).read_text() for p in ('assets/cards/alarm-clock.json', 'assets/cards/music.json', 'kiosk-satellite-plugin.json')}
+for gen in ('build_card.py', 'build_music.py'):
+    subprocess.run([sys.executable, str(root / 'tools' / gen)], check=True, cwd='/')
+for p, text in before.items():
+    assert (root / p).read_text() == text, f'{p} is not up to date: run tools/build_card.py and tools/build_music.py'
 print('ok')

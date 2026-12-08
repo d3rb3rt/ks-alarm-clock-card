@@ -1,15 +1,16 @@
-# Alarm Clock Card
+# Bedside Clock
 
-A native dashboard card for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) on a small bedside clock (built for the Xiaomi Smart Clock, 533 × 320). It shows the date, the weather, the time and the clock's alarms as pills. Tapping an alarm time opens a menu to skip it or change it once; tapping a pill turns the alarm on or off, holding it opens the editor.
+Native dashboard cards for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) on a small bedside clock (built for the Xiaomi Smart Clock, 533 × 320). The alarm card shows the date, the weather, the time and the clock's alarms as pills. Tapping an alarm time opens a menu to skip it or change it once; tapping a pill turns the alarm on or off, holding it opens the editor.
 
 The plugin has no code: only a manifest and JSON files under `assets/`.
 
 - **Card** `Wecker-Uhr` (`plugin:alarm-clock-card/alarm-clock`)
+- **Card** `Musik` (`plugin:alarm-clock-card/music`)
 - **Dashboard template** `Wecker-Seite`: one view with the card, margins 0
 
 Needs Kiosk Satellite 2026.12.3 or later.
 
-## Card settings
+## Wecker-Uhr: settings
 
 | Setting | What it is |
 | --- | --- |
@@ -17,7 +18,19 @@ Needs Kiosk Satellite 2026.12.3 or later.
 | Wecker-Sensor | The alarm sensor of this clock (see below) |
 | Schlummern bis | Optional: Kiosk Satellite's *Alarm snoozed until* sensor of this clock. Empty: no snooze indicator |
 
-## Home Assistant side
+## Musik
+
+Two big picture buttons (each starts a script or scene), a line with artist, title and volume, and six buttons: previous, play/pause, next, volume down, volume up and mute. Works with any `media_player`, no Home Assistant setup needed.
+
+| Setting | What it is |
+| --- | --- |
+| Player | The `media_player` the buttons control |
+| Lautstärke-Schritt (%) | Volume change per tap, 1 by default |
+| Taste 1/2: Skript oder Szene | What the picture button starts. Without it the button is hidden |
+| Taste 1/2: Name, Bild (URL), Bild einpassen, Hintergrund | Label, picture, how the picture fits and the color behind it |
+| Stumm: Lautsprecher, Name | Up to 8 speakers the mute button mutes together (or unmutes when all are muted). Without speakers the button is hidden |
+
+## Home Assistant side (Wecker-Uhr)
 
 The card reads and changes the alarms through Home Assistant. It needs, per clock `<clock>`:
 
@@ -30,10 +43,11 @@ These are not packaged yet.
 
 ## Development
 
-The card is generated: edit `tools/build_card.py`, then
+The cards are generated: edit `tools/build_card.py` or `tools/build_music.py`, then
 
 ```sh
 python3 tools/build_card.py   # writes assets/cards/alarm-clock.json
+python3 tools/build_music.py  # writes assets/cards/music.json and its settings in the manifest
 python3 tools/test.py         # checks manifest and assets, and that the card is up to date
 python3 tools/build.py        # dist/alarm-clock-card-<version>.zip
 ```

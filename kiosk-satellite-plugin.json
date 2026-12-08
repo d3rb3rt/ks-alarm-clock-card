@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "apiVersion": 1,
   "id": "alarm-clock-card",
-  "name": "Alarm Clock Card",
-  "version": "1.0.0",
+  "name": "Bedside Clock",
+  "version": "1.1.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
-  "description": "A native dashboard card for a bedside clock: date, weather, the time and the clock's alarms as pills, with menus to skip, change or edit an alarm. Needs the Home Assistant side (alarm sensor, helpers and scripts). No code.",
+  "description": "Native dashboard cards for a bedside clock: the alarm clock (date, weather, time and the clock's alarms as pills, with menus) and a music card. The alarm card needs the Home Assistant side (alarm sensor, helpers, scripts). No code.",
   "author": "d3rb3rt",
   "license": "MIT",
   "capabilities": [
@@ -51,6 +51,128 @@
             "domains": [
               "sensor"
             ]
+          }
+        ]
+      },
+      {
+        "key": "music",
+        "name": "Musik",
+        "description": "Zwei Bild-Tasten, Titel, Wiedergabe, Lautstärke in kleinen Schritten und Stumm für andere Lautsprecher.",
+        "icon": "mdi:music",
+        "group": "controls",
+        "template": "cards/music.json",
+        "size": {
+          "columns": 12,
+          "rows": 6
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Player",
+            "domains": [
+              "media_player"
+            ]
+          },
+          {
+            "key": "step",
+            "type": "number",
+            "name": "Lautstärke-Schritt (%)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "default": 1
+          },
+          {
+            "key": "b1_entity",
+            "type": "entity",
+            "name": "Taste 1: Skript oder Szene",
+            "domains": [
+              "script",
+              "scene"
+            ]
+          },
+          {
+            "key": "b1_name",
+            "type": "text",
+            "name": "Taste 1: Name"
+          },
+          {
+            "key": "b1_image",
+            "type": "text",
+            "name": "Taste 1: Bild (URL)"
+          },
+          {
+            "key": "b1_fit",
+            "type": "select",
+            "name": "Taste 1: Bild einpassen",
+            "default": "cover",
+            "options": [
+              {
+                "value": "cover",
+                "label": "Füllen"
+              },
+              {
+                "value": "contain",
+                "label": "Ganz zeigen"
+              }
+            ]
+          },
+          {
+            "key": "b1_color",
+            "type": "color",
+            "name": "Taste 1: Hintergrund"
+          },
+          {
+            "key": "b2_entity",
+            "type": "entity",
+            "name": "Taste 2: Skript oder Szene",
+            "domains": [
+              "script",
+              "scene"
+            ]
+          },
+          {
+            "key": "b2_name",
+            "type": "text",
+            "name": "Taste 2: Name"
+          },
+          {
+            "key": "b2_image",
+            "type": "text",
+            "name": "Taste 2: Bild (URL)"
+          },
+          {
+            "key": "b2_fit",
+            "type": "select",
+            "name": "Taste 2: Bild einpassen",
+            "default": "cover",
+            "options": [
+              {
+                "value": "cover",
+                "label": "Füllen"
+              },
+              {
+                "value": "contain",
+                "label": "Ganz zeigen"
+              }
+            ]
+          },
+          {
+            "key": "b2_color",
+            "type": "color",
+            "name": "Taste 2: Hintergrund"
+          },
+          {
+            "key": "mute",
+            "type": "entities",
+            "name": "Stumm: Lautsprecher"
+          },
+          {
+            "key": "mute_name",
+            "type": "text",
+            "name": "Stumm: Name",
+            "default": "Stumm"
           }
         ]
       }
